@@ -1,0 +1,129 @@
+.card {
+  position: absolute;
+  z-index: 7;
+  width: min(330px, calc(100vw - 2.5rem));
+  padding: 0.95rem 1.05rem 1rem;
+  border: 1px solid rgba(246, 239, 226, 0.28);
+  border-radius: 2px;
+  background-color: rgba(10, 16, 35, 0.9);
+  box-shadow: 0 12px 32px rgba(5, 8, 20, 0.52);
+  color: var(--cream-primary);
+  pointer-events: auto;
+}
+
+/* Desktop positioning: near each location, always clear of top HUD & bottom timeline */
+.anchorBarber {
+  top: clamp(5.25rem, 15vh, 8.75rem);
+  right: clamp(1.5rem, 6vw, 5.25rem);
+}
+
+.anchorSuya {
+  top: clamp(5.5rem, 19vh, 10.5rem);
+  left: clamp(1.5rem, 16vw, 14rem);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.placeName {
+  font-family: var(--font-editorial-serif), "Iowan Old Style", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--cream-primary);
+}
+
+.stopTag {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: var(--amber-warm);
+}
+
+.closeButton {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: -0.25rem -0.35rem 0 0;
+  border-radius: 2px;
+  color: var(--cream-muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.closeButton:hover {
+  color: var(--cream-primary);
+  background-color: rgba(246, 239, 226, 0.12);
+}
+
+.caption {
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--cream-muted);
+  letter-spacing: 0.004em;
+}
+
+/* Mobile: sit cleanly just above the bottom timeline dock, never covering timeline or back control */
+@media (max-width: 640px) {
+  .card,
+  .anchorBarber,
+  .anchorSuya {
+    top: auto;
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    padding: 0.8rem 0.9rem 0.85rem;
+  }
+
+  .placeName {
+    font-size: 0.98rem;
+  }
+
+  .caption {
+    font-size: 0.86rem;
+    line-height: 1.46;
+  }
+
+  .closeButton {
+    width: 40px;
+    height: 40px;
+    margin: -0.35rem -0.35rem 0 0;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 680px) {
+  .card,
+  .anchorBarber,
+  .anchorSuya {
+    padding: 0.65rem 0.8rem 0.7rem;
+    bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .caption {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closeButton {
+    transition: none;
+  }
+}

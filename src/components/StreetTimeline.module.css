@@ -1,0 +1,250 @@
+.timelineDock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: 1.5rem clamp(1.25rem, 4.5vw, 3.25rem)
+    max(1.25rem, env(safe-area-inset-bottom, 0px) + 0.85rem);
+  background: linear-gradient(
+    to top,
+    rgba(9, 14, 32, 0.88) 0%,
+    rgba(9, 14, 32, 0.56) 62%,
+    rgba(9, 14, 32, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.timelineInner {
+  max-width: 960px;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.scrubberRow {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.trackVisual {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+}
+
+.trackRail {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(246, 239, 226, 0.28);
+  border-radius: 999px;
+}
+
+.trackFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to right,
+    rgba(235, 163, 76, 0.72),
+    var(--danfo-yellow)
+  );
+  border-radius: 999px;
+}
+
+.trackTick {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--indigo-deep);
+  border: 1.5px solid rgba(246, 239, 226, 0.5);
+  transform: translate(-50%, -50%);
+  transition: border-color 160ms ease, background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.trackTickPassed {
+  border-color: var(--amber-warm);
+  background-color: var(--amber-warm);
+}
+
+.trackTickCurrent {
+  transform: translate(-50%, -50%) scale(1.25);
+  border-color: var(--cream-primary);
+  background-color: var(--danfo-yellow);
+}
+
+.thumbVisual {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--cream-primary);
+  border: 2.5px solid var(--indigo-deep);
+  box-shadow: 0 0 0 1.5px var(--danfo-yellow),
+    0 2px 10px rgba(7, 11, 26, 0.65);
+  transform: translate(-50%, -50%);
+}
+
+/* Native accessible range input layered cleanly across the full hit area */
+.rangeInput {
+  position: absolute;
+  inset: -6px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 12px);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scrubberRow:has(.rangeInput:focus-visible) .thumbVisual {
+  box-shadow: 0 0 0 3px var(--danfo-yellow),
+    0 0 0 5px rgba(11, 17, 36, 0.9);
+}
+
+.scrubberRow:has(.rangeInput:focus-visible) .trackRail {
+  background-color: rgba(246, 239, 226, 0.45);
+}
+
+/* Clickable stops aligned to exact wall-clock percentages */
+.stopsRow {
+  position: relative;
+  height: 52px;
+  margin-top: 0.1rem;
+}
+
+.stopButton {
+  position: absolute;
+  top: 0;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.35rem 0.55rem;
+  border-radius: 2px;
+  color: rgba(221, 211, 192, 0.78);
+  transition: color 160ms ease;
+  white-space: nowrap;
+}
+
+.stopFirst {
+  align-items: flex-start;
+  transform: translateX(0);
+  padding-left: 0;
+}
+
+.stopMiddle {
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.stopLast {
+  align-items: flex-end;
+  transform: translateX(-100%);
+  padding-right: 0;
+}
+
+.stopButton:hover {
+  color: var(--cream-primary);
+}
+
+.stopActive {
+  color: var(--cream-primary);
+}
+
+.stopTimeDesktop,
+.stopTimeMobile {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: rgba(235, 163, 76, 0.82);
+  line-height: 1.25;
+}
+
+.stopActive .stopTimeDesktop,
+.stopActive .stopTimeMobile {
+  color: var(--danfo-yellow);
+}
+
+.stopTimeMobile {
+  display: none;
+}
+
+.stopName {
+  font-family: var(--font-editorial-serif), "Iowan Old Style", Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 640px) {
+  .timelineDock {
+    padding: 1rem 1.15rem max(0.85rem, env(safe-area-inset-bottom, 0px) + 0.6rem);
+  }
+
+  .scrubberRow {
+    height: 32px;
+  }
+
+  .stopsRow {
+    height: 48px;
+  }
+
+  .stopButton {
+    min-height: 44px;
+    padding: 0.25rem 0.35rem;
+  }
+
+  .stopFirst {
+    padding-left: 0;
+  }
+
+  .stopLast {
+    padding-right: 0;
+  }
+
+  .stopTimeDesktop {
+    display: none;
+  }
+
+  .stopTimeMobile {
+    display: inline;
+    font-size: 0.7rem;
+  }
+
+  .stopName {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .stopTimeMobile {
+    font-size: 0.66rem;
+  }
+
+  .stopName {
+    font-size: 0.8rem;
+  }
+
+  /* Prevent 6:30 PM Dusk (78.125%) and 10 PM Night (100%) from crowding on narrow 320px–380px screens */
+  .stopButton:nth-child(3) {
+    transform: translateX(-62%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackTick,
+  .stopButton {
+    transition: none;
+  }
+}

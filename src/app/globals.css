@@ -1,0 +1,42 @@
+:root {
+  --green-black: #142b29;
+  --petrol-teal: #174f4b;
+  --terracotta-coral: #c96750;
+  --warm-sand: #d8b894;
+  --warm-cream: #fff1d6;
+  --peach-amber: #ffb36b;
+  --danfo-yellow: #f0b422;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--green-black);
+  color: var(--warm-cream);
+  font-family: var(--font-editorial-sans), -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--peach-amber);
+  outline-offset: 4px;
+}
